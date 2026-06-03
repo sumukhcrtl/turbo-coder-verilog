@@ -1,0 +1,3128 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date:    15:51:10 11/18/2022 
+// Design Name: 
+// Module Name:    rsc 
+// Project Name: 
+// Target Devices: 
+// Tool versions: 
+// Description: 
+//
+// Dependencies: 
+//
+// Revision: 
+// Revision 0.01 - File Created
+// Additional Comments: 
+//
+//////////////////////////////////////////////////////////////////////////////////
+module rsc(in,clk,out,rst,parity_bits);
+input in;
+output reg out;
+input clk,rst;
+output reg [7:0] parity_bits; 
+parameter   s0=8'd0,
+				s1=8'd1,
+				s2=8'd2,
+				s3=8'd3,
+				s4=8'd4,
+				s5=8'd5,
+				s6=8'd6,
+				s7=8'd7,
+				s8=8'd8,
+				s9=8'd9,
+				s10=8'd10,
+				s11=8'd11,
+				s12=8'd12,
+				s13=8'd13,
+				s14=8'd14,
+				s15=8'd15,
+				s16=8'd16,
+				s17=8'd17,
+				s18=8'd18,
+				s19=8'd19,
+				s20=8'd20,
+				s21=8'd21,
+				s22=8'd22,
+				s23=8'd23,
+				s24=8'd24,
+				s25=8'd25,
+				s26=8'd26,
+				s27=8'd27,
+				s28=8'd28,
+				s29=8'd29,
+				s30=8'd30,
+				s31=8'd31,
+				s32=8'd32,
+				s33=8'd33,
+				s34=8'd34,
+				s35=8'd35,
+				s36=8'd36,
+				s37=8'd37,
+				s38=8'd38,
+				s39=8'd39,
+				s40=8'd40,
+				s41=8'd41,
+				s42=8'd42,
+				s43=8'd43,
+				s44=8'd44,
+				s45=8'd45,
+				s46=8'd46,
+				s47=8'd47,
+				s48=8'd48,
+				s49=8'd49,
+				s50=8'd50,
+				s51=8'd51,
+				s52=8'd52,
+				s53=8'd53,
+				s54=8'd54,
+				s55=8'd55,
+				s56=8'd56,
+				s57=8'd57,
+				s58=8'd58,
+				s59=8'd59,
+				s60=8'd60,
+				s61=8'd61,
+				s62=8'd62,
+				s63=8'd63,
+				s64=8'd64,
+				s65=8'd65,
+				s66=8'd66,
+				s67=8'd67,
+				s68=8'd68,
+				s69=8'd69,
+				s70=8'd70,
+				s71=8'd71,
+				s72=8'd72,
+				s73=8'd73,
+				s74=8'd74,
+				s75=8'd75,
+				s76=8'd76,
+				s77=8'd77,
+				s78=8'd78,
+				s79=8'd79,
+				s80=8'd80,
+				s81=8'd81,
+				s82=8'd82,
+				s83=8'd83,
+				s84=8'd84,
+				s85=8'd85,
+				s86=8'd86,
+				s87=8'd87,
+				s88=8'd88,
+				s89=8'd89,
+				s90=8'd90,
+				s91=8'd91,
+				s92=8'd92,
+				s93=8'd93,
+				s94=8'd94,
+				s95=8'd95,
+				s96=8'd96,
+				s97=8'd97,
+				s98=8'd98,
+				s99=8'd99,
+				s100=8'd100,
+				s101=8'd101,
+				s102=8'd102,
+				s103=8'd103,
+				s104=8'd104,
+				s105=8'd105,
+				s106=8'd106,
+				s107=8'd107,
+				s108=8'd108,
+				s109=8'd109,
+				s110=8'd110,
+				s111=8'd111,
+				s112=8'd112,
+				s113=8'd113,
+				s114=8'd114,
+				s115=8'd115,
+				s116=8'd116,
+				s117=8'd117,
+				s118=8'd118,
+				s119=8'd119,
+				s120=8'd120,
+				s121=8'd121,
+				s122=8'd122,
+				s123=8'd123,
+				s124=8'd124,
+				s125=8'd125,
+				s126=8'd126,
+				s127=8'd127,
+				s128=8'd128,
+				s129=8'd129,
+				s130=8'd130,
+				s131=8'd131,
+				s132=8'd132,
+				s133=8'd133,
+				s134=8'd134,
+				s135=8'd135,
+				s136=8'd136,
+				s137=8'd137,
+				s138=8'd138,
+				s139=8'd139,
+				s140=8'd140,
+				s141=8'd141,
+				s142=8'd142,
+				s143=8'd143,
+				s144=8'd144,
+				s145=8'd145,
+				s146=8'd146,
+				s147=8'd147,
+				s148=8'd148,
+				s149=8'd149,
+				s150=8'd150,
+				s151=8'd151,
+				s152=8'd152,
+				s153=8'd153,
+				s154=8'd154,
+				s155=8'd155,
+				s156=8'd156,
+				s157=8'd157,
+				s158=8'd158,
+				s159=8'd159,
+				s160=8'd160,
+				s161=8'd161,
+				s162=8'd162,
+				s163=8'd163,
+				s164=8'd164,
+				s165=8'd165,
+				s166=8'd166,
+				s167=8'd167,
+				s168=8'd168,
+				s169=8'd169,
+				s170=8'd170,
+				s171=8'd171,
+				s172=8'd172,
+				s173=8'd173,
+				s174=8'd174,
+				s175=8'd175,
+				s176=8'd176,
+				s177=8'd177,
+				s178=8'd178,
+				s179=8'd179,
+				s180=8'd180,
+				s181=8'd181,
+				s182=8'd182,
+				s183=8'd183,
+				s184=8'd184,
+				s185=8'd185,
+				s186=8'd186,
+				s187=8'd187,
+				s188=8'd188,
+				s189=8'd189,
+				s190=8'd190,
+				s191=8'd191,
+				s192=8'd192,
+				s193=8'd193,
+				s194=8'd194,
+				s195=8'd195,
+				s196=8'd196,
+				s197=8'd197,
+				s198=8'd198,
+				s199=8'd199,
+				s200=8'd200,
+				s201=8'd201,
+				s202=8'd202,
+				s203=8'd203,
+				s204=8'd204,
+				s205=8'd205,
+				s206=8'd206,
+				s207=8'd207,
+				s208=8'd208,
+				s209=8'd209,
+				s210=8'd210,
+				s211=8'd211,
+				s212=8'd212,
+				s213=8'd213,
+				s214=8'd214,
+				s215=8'd215,
+				s216=8'd216,
+				s217=8'd217,
+				s218=8'd218,
+				s219=8'd219,
+				s220=8'd220,
+				s221=8'd221,
+				s222=8'd222,
+				s223=8'd223,
+				s224=8'd224,
+				s225=8'd225,
+				s226=8'd226,
+				s227=8'd227,
+				s228=8'd228,
+				s229=8'd229,
+				s230=8'd230,
+				s231=8'd231,
+				s232=8'd232,
+				s233=8'd233,
+				s234=8'd234,
+				s235=8'd235,
+				s236=8'd236,
+				s237=8'd237,
+				s238=8'd238,
+				s239=8'd239,
+				s240=8'd240,
+				s241=8'd241,
+				s242=8'd242,
+				s243=8'd243,
+				s244=8'd244,
+				s245=8'd245,
+				s246=8'd246,
+				s247=8'd247,
+				s248=8'd248,
+				s249=8'd249,
+				s250=8'd250,
+				s251=8'd251,
+				s252=8'd252,
+				s253=8'd253,
+				s254=8'd254,
+				s255=8'd255;
+
+reg [7:0] present_state, next_state;
+reg temp_out;
+
+always@(posedge clk) begin
+if(rst)  begin
+present_state<= s0;
+out<=1'bx;
+parity_bits<=next_state;
+end
+else begin
+present_state<=next_state;
+out<=temp_out;
+parity_bits<=next_state;
+end
+end
+
+
+
+always@(present_state or in) begin
+next_state=s0;
+case(present_state)
+s0: begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s0;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s128;
+	 temp_out=1'b1;
+	 end
+	 end
+s1:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s128;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s0;
+	 temp_out=1'b1;
+	 end
+	 end
+s2:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s129;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s1;
+	 temp_out=1'b0;
+	 end
+	 end
+s3:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s1;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s129;
+	 temp_out=1'b0;
+	 end
+	 end
+s4:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s130;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s2;
+	 temp_out=1'b0;
+	 end
+	 end
+s5:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s2;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s130;
+	 temp_out=1'b0;
+	 end
+	 end
+s6:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s3;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s131;
+	 temp_out=1'b1;
+	 end
+	 end
+s7:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s131;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s3;
+	 temp_out=1'b1;
+	 end
+	 end
+s8:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s132;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s4;
+	 temp_out=1'b0;
+	 end
+	 end
+s9:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s4;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s132;
+	 temp_out=1'b0;
+	 end
+	 end
+s10:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s5;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s133;
+	 temp_out=1'b1;
+	 end
+	 end
+s11:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s133;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s5;
+	 temp_out=1'b1;
+	 end
+	 end
+s12:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s6;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s134;
+	 temp_out=1'b1;
+	 end
+	 end
+s13:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s134;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s6;
+	 temp_out=1'b1;
+	 end
+	 end
+s14:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s135;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s7;
+	 temp_out=1'b0;
+	 end
+	 end
+s15:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s7;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s135;
+	 temp_out=1'b0;
+	 end
+	 end
+s16:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s136;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s8;
+	 temp_out=1'b0;
+	 end
+	 end
+s17:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s8;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s136;
+	 temp_out=1'b0;
+	 end
+	 end
+s18:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s9;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s137;
+	 temp_out=1'b1;
+	 end
+	 end
+s19:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s137;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s9;
+	 temp_out=1'b1;
+	 end
+	 end
+s20:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s10;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s138;
+	 temp_out=1'b1;
+	 end
+	 end
+s21:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s138;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s10;
+	 temp_out=1'b1;
+	 end
+	 end
+s22:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s139;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s11;
+	 temp_out=1'b0;
+	 end
+	 end
+s23:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s11;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s139;
+	 temp_out=1'b0;
+	 end
+	 end
+s24:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s12;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s140;
+	 temp_out=1'b1;
+	 end
+	 end
+s25:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s140;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s12;
+	 temp_out=1'b1;
+	 end
+	 end
+s26:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s141;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s13;
+	 temp_out=1'b0;
+	 end
+	 end
+s27:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s13;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s141;
+	 temp_out=1'b0;
+	 end
+	 end
+s28:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s142;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s14;
+	 temp_out=1'b0;
+	 end
+	 end
+s29:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s14;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s142;
+	 temp_out=1'b0;
+	 end
+	 end
+s30:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s15;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s143;
+	 temp_out=1'b1;
+	 end
+	 end
+s31:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s143;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s15;
+	 temp_out=1'b1;
+	 end
+	 end
+s32:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s144;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s16;
+	 temp_out=1'b0;
+	 end
+	 end
+s33:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s16;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s144;
+	 temp_out=1'b0;
+	 end
+	 end
+s34:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s17;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s145;
+	 temp_out=1'b1;
+	 end
+	 end
+s35:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s145;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s17;
+	 temp_out=1'b1;
+	 end
+	 end
+s36:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s18;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s146;
+	 temp_out=1'b1;
+	 end
+	 end
+s37:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s146;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s18;
+	 temp_out=1'b1;
+	 end
+	 end
+s38:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s147;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s19;
+	 temp_out=1'b0;
+	 end
+	 end
+s39:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s19;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s147;
+	 temp_out=1'b0;
+	 end
+	 end
+s40:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s20;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s148;
+	 temp_out=1'b1;
+	 end
+	 end
+s41:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s148;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s20;
+	 temp_out=1'b1;
+	 end
+	 end
+s42:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s149;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s21;
+	 temp_out=1'b0;
+	 end
+	 end
+s43:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s21;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s149;
+	 temp_out=1'b0;
+	 end
+	 end
+s44:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s150;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s22;
+	 temp_out=1'b0;
+	 end
+	 end
+s45:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s22;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s150;
+	 temp_out=1'b0;
+	 end
+	 end
+s46:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s23;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s151;
+	 temp_out=1'b1;
+	 end
+	 end
+s47:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s151;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s23;
+	 temp_out=1'b1;
+	 end
+	 end
+s48:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s24;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s152;
+	 temp_out=1'b1;
+	 end
+	 end
+s49:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s152;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s24;
+	 temp_out=1'b1;
+	 end
+	 end
+s50:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s153;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s25;
+	 temp_out=1'b0;
+	 end
+	 end
+s51:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s25;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s153;
+	 temp_out=1'b0;
+	 end
+	 end
+s52:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s154;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s26;
+	 temp_out=1'b0;
+	 end
+	 end
+s53:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s26;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s154;
+	 temp_out=1'b0;
+	 end
+	 end
+s54:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s27;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s155;
+	 temp_out=1'b1;
+	 end
+	 end
+s55:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s155;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s27;
+	 temp_out=1'b1;
+	 end
+	 end
+s56:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s156;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s28;
+	 temp_out=1'b0;
+	 end
+	 end
+s57:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s28;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s156;
+	 temp_out=1'b0;
+	 end
+	 end
+s58:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s29;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s157;
+	 temp_out=1'b1;
+	 end
+	 end
+s59:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s157;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s29;
+	 temp_out=1'b1;
+	 end
+	 end
+s60:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s30;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s158;
+	 temp_out=1'b1;
+	 end
+	 end
+s61:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s158;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s30;
+	 temp_out=1'b1;
+	 end
+	 end
+s62:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s159;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s31;
+	 temp_out=1'b0;
+	 end
+	 end
+s63:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s31;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s159;
+	 temp_out=1'b0;
+	 end
+	 end
+s64:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s160;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s32;
+	 temp_out=1'b0;
+	 end
+	 end
+s65:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s32;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s160;
+	 temp_out=1'b0;
+	 end
+	 end
+s66:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s33;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s161;
+	 temp_out=1'b1;
+	 end
+	 end
+s67:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s161;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s33;
+	 temp_out=1'b1;
+	 end
+	 end
+s68:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s34;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s162;
+	 temp_out=1'b1;
+	 end
+	 end
+s69:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s162;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s34;
+	 temp_out=1'b1;
+	 end
+	 end
+s70:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s163;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s35;
+	 temp_out=1'b0;
+	 end
+	 end
+s71:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s35;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s163;
+	 temp_out=1'b0;
+	 end
+	 end
+s72:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s36;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s164;
+	 temp_out=1'b1;
+	 end
+	 end
+s73:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s164;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s36;
+	 temp_out=1'b1;
+	 end
+	 end
+s74:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s165;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s37;
+	 temp_out=1'b0;
+	 end
+	 end
+s75:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s165;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s37;
+	 temp_out=1'b1;
+	 end
+	 end
+s76:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s166;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s38;
+	 temp_out=1'b0;
+	 end
+	 end
+s77:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s38;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s166;
+	 temp_out=1'b0;
+	 end
+	 end
+s78:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s39;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s167;
+	 temp_out=1'b1;
+	 end
+	 end
+s79:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s167;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s39;
+	 temp_out=1'b1;
+	 end
+	 end
+s80:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s40;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s168;
+	 temp_out=1'b1;
+	 end
+	 end
+s81:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s168;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s40;
+	 temp_out=1'b1;
+	 end
+	 end
+s82:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s169;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s41;
+	 temp_out=1'b0;
+	 end
+	 end
+s83:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s41;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s169;
+	 temp_out=1'b0;
+	 end
+	 end
+s84:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s170;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s42;
+	 temp_out=1'b0;
+	 end
+	 end
+s85:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s42;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s170;
+	 temp_out=1'b0;
+	 end
+	 end
+s86:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s43;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s171;
+	 temp_out=1'b1;
+	 end
+	 end
+s87:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s171;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s43;
+	 temp_out=1'b1;
+	 end
+	 end
+s88:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s172;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s44;
+	 temp_out=1'b0;
+	 end
+	 end
+s89:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s44;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s172;
+	 temp_out=1'b0;
+	 end
+	 end
+s90:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s45;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s173;
+	 temp_out=1'b1;
+	 end
+	 end
+s91:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s173;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s45;
+	 temp_out=1'b1;
+	 end
+	 end
+s92:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s46;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s174;
+	 temp_out=1'b1;
+	 end
+	 end
+s93:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s174;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s46;
+	 temp_out=1'b1;
+	 end
+	 end
+s94:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s175;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s47;
+	 temp_out=1'b0;
+	 end
+	 end
+s95:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s47;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s175;
+	 temp_out=1'b0;
+	 end
+	 end
+s96:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s48;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s176;
+	 temp_out=1'b1;
+	 end
+	 end
+s97:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s48;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s176;
+	 temp_out=1'b1;
+	 end
+	 end
+s98:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s177;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s49;
+	 temp_out=1'b0;
+	 end
+	 end
+s99:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s49;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s177;
+	 temp_out=1'b0;
+	 end
+	 end
+s100:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s178;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s50;
+	 temp_out=1'b0;
+	 end
+	 end
+s101:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s50;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s178;
+	 temp_out=1'b0;
+	 end
+	 end
+s102:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s51;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s179;
+	 temp_out=1'b1;
+	 end
+	 end
+s103:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s179;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s51;
+	 temp_out=1'b1;
+	 end
+	 end
+s104:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s180;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s52;
+	 temp_out=1'b0;
+	 end
+	 end
+s105:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s52;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s180;
+	 temp_out=1'b0;
+	 end
+	 end
+s106:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s53;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s181;
+	 temp_out=1'b1;
+	 end
+	 end
+s107:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s181;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s53;
+	 temp_out=1'b1;
+	 end
+	 end
+s108:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s54;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s182;
+	 temp_out=1'b1;
+	 end
+	 end
+s109:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s182;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s54;
+	 temp_out=1'b1;
+	 end
+	 end
+s110:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s183;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s55;
+	 temp_out=1'b0;
+	 end
+	 end
+s111:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s55;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s183;
+	 temp_out=1'b0;
+	 end
+	 end
+s112:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s184;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s56;
+	 temp_out=1'b0;
+	 end
+	 end
+s113:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s56;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s184;
+	 temp_out=1'b0;
+	 end
+	 end
+s114:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s57;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s185;
+	 temp_out=1'b1;
+	 end
+	 end
+s115:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s185;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s57;
+	 temp_out=1'b1;
+	 end
+	 end
+s116:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s58;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s186;
+	 temp_out=1'b1;
+	 end
+	 end
+s117:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s186;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s58;
+	 temp_out=1'b1;
+	 end
+	 end
+s118:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s187;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s59;
+	 temp_out=1'b0;
+	 end
+	 end
+s119:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s59;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s187;
+	 temp_out=1'b0;
+	 end
+	 end
+s120:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s60;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s188;
+	 temp_out=1'b1;
+	 end
+	 end
+s121:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s188;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s60;
+	 temp_out=1'b1;
+	 end
+	 end
+s122:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s189;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s61;
+	 temp_out=1'b0;
+	 end
+	 end
+s123:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s61;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s189;
+	 temp_out=1'b0;
+	 end
+	 end
+s124:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s190;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s62;
+	 temp_out=1'b0;
+	 end
+	 end
+s125:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s62;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s190;
+	 temp_out=1'b0;
+	 end
+	 end
+s126:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s63;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s191;
+	 temp_out=1'b1;
+	 end
+	 end
+s127:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s191;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s63;
+	 temp_out=1'b1;
+	 end
+	 end
+s128:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s192;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s64;
+	 temp_out=1'b0;
+	 end
+	 end
+s129:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s64;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s192;
+	 temp_out=1'b0;
+	 end
+	 end
+s130:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s65;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s193;
+	 temp_out=1'b1;
+	 end
+	 end
+s131:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s193;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s65;
+	 temp_out=1'b1;
+	 end
+	 end
+s132:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s66;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s194;
+	 temp_out=1'b1;
+	 end
+	 end
+s133:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s194;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s66;
+	 temp_out=1'b1;
+	 end
+	 end
+s134:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s195;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s67;
+	 temp_out=1'b0;
+	 end
+	 end
+s135:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s67;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s195;
+	 temp_out=1'b0;
+	 end
+	 end
+s136:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s68;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s196;
+	 temp_out=1'b1;
+	 end
+	 end
+s137:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s196;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s68;
+	 temp_out=1'b1;
+	 end
+	 end
+s138:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s197;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s69;
+	 temp_out=1'b0;
+	 end
+	 end
+s139:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s69;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s197;
+	 temp_out=1'b0;
+	 end
+	 end
+s140:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s198;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s70;
+	 temp_out=1'b0;
+	 end
+	 end
+s141:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s70;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s198;
+	 temp_out=1'b0;
+	 end
+	 end
+s142:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s71;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s199;
+	 temp_out=1'b1;
+	 end
+	 end
+s143:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s199;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s71;
+	 temp_out=1'b1;
+	 end
+	 end
+s144:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s72;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s200;
+	 temp_out=1'b1;
+	 end
+	 end
+s145:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s200;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s72;
+	 temp_out=1'b1;
+	 end
+	 end
+s146:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s201;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s73;
+	 temp_out=1'b0;
+	 end
+	 end
+s147:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s73;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s201;
+	 temp_out=1'b0;
+	 end
+	 end
+s148:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s202;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s74;
+	 temp_out=1'b0;
+	 end
+	 end
+s149:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s74;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s202;
+	 temp_out=1'b0;
+	 end
+	 end
+s150:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s75;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s203;
+	 temp_out=1'b1;
+	 end
+	 end
+s151:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s203;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s75;
+	 temp_out=1'b1;
+	 end
+	 end
+s152:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s204;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s76;
+	 temp_out=1'b0;
+	 end
+	 end
+s153:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s76;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s204;
+	 temp_out=1'b0;
+	 end
+	 end
+s154:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s77;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s205;
+	 temp_out=1'b1;
+	 end
+	 end
+s155:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s205;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s77;
+	 temp_out=1'b1;
+	 end
+	 end
+s156:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s78;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s206;
+	 temp_out=1'b1;
+	 end
+	 end
+s157:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s206;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s78;
+	 temp_out=1'b1;
+	 end
+	 end
+s158:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s207;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s79;
+	 temp_out=1'b0;
+	 end
+	 end
+s159:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s79;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s207;
+	 temp_out=1'b0;
+	 end
+	 end
+s160:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s80;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s208;
+	 temp_out=1'b1;
+	 end
+	 end
+s161:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s208;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s80;
+	 temp_out=1'b1;
+	 end
+	 end
+s162:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s209;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s81;
+	 temp_out=1'b0;
+	 end
+	 end
+s163:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s81;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s209;
+	 temp_out=1'b0;
+	 end
+	 end
+s164:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s210;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s82;
+	 temp_out=1'b0;
+	 end
+	 end
+s165:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s82;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s210;
+	 temp_out=1'b0;
+	 end
+	 end
+s166:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s83;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s211;
+	 temp_out=1'b1;
+	 end
+	 end
+s167:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s211;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s83;
+	 temp_out=1'b1;
+	 end
+	 end
+s168:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s212;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s84;
+	 temp_out=1'b0;
+	 end
+	 end
+s169:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s84;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s212;
+	 temp_out=1'b0;
+	 end
+	 end
+s170:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s85;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s213;
+	 temp_out=1'b1;
+	 end
+	 end
+s171:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s213;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s85;
+	 temp_out=1'b1;
+	 end
+	 end
+s172:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s86;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s214;
+	 temp_out=1'b1;
+	 end
+	 end
+s173:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s214;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s86;
+	 temp_out=1'b1;
+	 end
+	 end
+s174:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s215;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s87;
+	 temp_out=1'b0;
+	 end
+	 end
+s175:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s87;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s215;
+	 temp_out=1'b0;
+	 end
+	 end
+s176:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s216;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s88;
+	 temp_out=1'b0;
+	 end
+	 end
+s177:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s88;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s216;
+	 temp_out=1'b0;
+	 end
+	 end
+s178:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s89;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s217;
+	 temp_out=1'b1;
+	 end
+	 end
+s179:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s217;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s89;
+	 temp_out=1'b1;
+	 end
+	 end
+s180:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s90;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s218;
+	 temp_out=1'b1;
+	 end
+	 end
+s181:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s218;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s90;
+	 temp_out=1'b1;
+	 end
+	 end
+s182:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s219;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s91;
+	 temp_out=1'b0;
+	 end
+	 end
+s183:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s91;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s219;
+	 temp_out=1'b0;
+	 end
+	 end
+s184:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s92;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s220;
+	 temp_out=1'b1;
+	 end
+	 end
+s185:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s220;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s92;
+	 temp_out=1'b1;
+	 end
+	 end
+s186:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s221;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s93;
+	 temp_out=1'b0;
+	 end
+	 end
+s187:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s93;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s221;
+	 temp_out=1'b0;
+	 end
+	 end
+s188:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s222;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s94;
+	 temp_out=1'b0;
+	 end
+	 end
+s189:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s94;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s222;
+	 temp_out=1'b0;
+	 end
+	 end
+s190:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s95;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s223;
+	 temp_out=1'b1;
+	 end
+	 end
+s191:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s223;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s95;
+	 temp_out=1'b1;
+	 end
+	 end
+s192:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s96;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s224;
+	 temp_out=1'b1;
+	 end
+	 end
+s193:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s224;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s96;
+	 temp_out=1'b1;
+	 end
+	 end
+s194:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s225;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s97;
+	 temp_out=1'b0;
+	 end
+	 end
+s195:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s97;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s225;
+	 temp_out=1'b0;
+	 end
+	 end
+s196:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s226;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s98;
+	 temp_out=1'b0;
+	 end
+	 end
+s197:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s98;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s226;
+	 temp_out=1'b0;
+	 end
+	 end
+s198:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s99;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s227;
+	 temp_out=1'b1;
+	 end
+	 end
+s199:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s227;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s99;
+	 temp_out=1'b1;
+	 end
+	 end
+s200:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s228;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s100;
+	 temp_out=1'b0;
+	 end
+	 end
+s201:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s100;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s228;
+	 temp_out=1'b0;
+	 end
+	 end
+s202:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s101;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s229;
+	 temp_out=1'b1;
+	 end
+	 end
+s203:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s229;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s101;
+	 temp_out=1'b1;
+	 end
+	 end
+s204:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s102;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s230;
+	 temp_out=1'b1;
+	 end
+	 end
+s205:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s230;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s102;
+	 temp_out=1'b1;
+	 end
+	 end
+s206:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s231;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s103;
+	 temp_out=1'b0;
+	 end
+	 end
+s207:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s103;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s231;
+	 temp_out=1'b0;
+	 end
+	 end
+s208:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s232;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s104;
+	 temp_out=1'b0;
+	 end
+	 end
+s209:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s104;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s232;
+	 temp_out=1'b0;
+	 end
+	 end
+s210:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s105;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s233;
+	 temp_out=1'b1;
+	 end
+	 end
+s211:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s233;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s105;
+	 temp_out=1'b1;
+	 end
+	 end
+s212:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s106;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s234;
+	 temp_out=1'b1;
+	 end
+	 end
+s213:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s234;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s106;
+	 temp_out=1'b1;
+	 end
+	 end
+s214:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s235;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s107;
+	 temp_out=1'b0;
+	 end
+	 end
+s215:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s107;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s235;
+	 temp_out=1'b0;
+	 end
+	 end
+s216:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s108;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s236;
+	 temp_out=1'b1;
+	 end
+	 end
+s217:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s236;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s108;
+	 temp_out=1'b1;
+	 end
+	 end
+s218:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s237;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s109;
+	 temp_out=1'b0;
+	 end
+	 end
+s219:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s109;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s237;
+	 temp_out=1'b0;
+	 end
+	 end
+s220:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s238;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s110;
+	 temp_out=1'b0;
+	 end
+	 end
+s221:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s110;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s238;
+	 temp_out=1'b0;
+	 end
+	 end
+s222:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s111;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s239;
+	 temp_out=1'b1;
+	 end
+	 end
+s223:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s239;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s111;
+	 temp_out=1'b1;
+	 end
+	 end
+s224:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s240;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s112;
+	 temp_out=1'b0;
+	 end
+	 end
+s225:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s112;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s240;
+	 temp_out=1'b0;
+	 end
+	 end
+s226:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s241;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s113;
+	 temp_out=1'b0;
+	 end
+	 end
+s227:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s241;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s113;
+	 temp_out=1'b1;
+	 end
+	 end
+s228:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s114;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s242;
+	 temp_out=1'b1;
+	 end
+	 end
+s229:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s242;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s114;
+	 temp_out=1'b1;
+	 end
+	 end
+s230:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s243;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s115;
+	 temp_out=1'b0;
+	 end
+	 end
+s231:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s115;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s243;
+	 temp_out=1'b0;
+	 end
+	 end
+s232:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s116;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s244;
+	 temp_out=1'b1;
+	 end
+	 end
+s233:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s244;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s116;
+	 temp_out=1'b1;
+	 end
+	 end
+s234:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s245;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s117;
+	 temp_out=1'b0;
+	 end
+	 end
+s235:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s117;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s245;
+	 temp_out=1'b0;
+	 end
+	 end
+s236:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s246;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s118;
+	 temp_out=1'b0;
+	 end
+	 end
+s237:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s118;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s246;
+	 temp_out=1'b0;
+	 end
+	 end
+s238:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s119;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s247;
+	 temp_out=1'b1;
+	 end
+	 end
+s239:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s247;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s119;
+	 temp_out=1'b1;
+	 end
+	 end
+s240:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s120;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s248;
+	 temp_out=1'b1;
+	 end
+	 end
+s241:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s248;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s120;
+	 temp_out=1'b1;
+	 end
+	 end
+s242:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s249;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s121;
+	 temp_out=1'b0;
+	 end
+	 end
+s243:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s121;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s249;
+	 temp_out=1'b0;
+	 end
+	 end
+s244:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s250;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s122;
+	 temp_out=1'b0;
+	 end
+	 end
+s245:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s122;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s250;
+	 temp_out=1'b0;
+	 end
+	 end
+s246:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s123;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s251;
+	 temp_out=1'b1;
+	 end
+	 end
+s247:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s251;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s123;
+	 temp_out=1'b1;
+	 end
+	 end
+s248:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s252;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s124;
+	 temp_out=1'b0;
+	 end
+	 end
+s249:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s124;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s252;
+	 temp_out=1'b0;
+	 end
+	 end
+s250:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s125;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s253;
+	 temp_out=1'b1;
+	 end
+	 end
+s251:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s253;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s125;
+	 temp_out=1'b1;
+	 end
+	 end
+s252:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s126;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s254;
+	 temp_out=1'b1;
+	 end
+	 end
+s253:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s254;
+	 temp_out=1'b0;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s126;
+	 temp_out=1'b1;
+	 end
+	 end
+s254:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s255;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s127;
+	 temp_out=1'b0;
+	 end
+	 end
+s255:begin 
+	 if(in==1'b0)
+	 begin
+	 next_state=s127;
+	 temp_out=1'b1;
+	 end
+	 else if(in==1'b1) begin
+	 next_state=s255;
+	 temp_out=1'b0;
+	 end
+	 end
+default: begin
+			next_state=s0;
+	      temp_out=1'bx;
+		   end
+endcase
+end
+
+endmodule
+
